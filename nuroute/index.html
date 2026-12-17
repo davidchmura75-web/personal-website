@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NURoute Finder &mdash; David Chmura</title>
+    <meta name="description" content="Find the fastest walking route around Northeastern's campus.">
+    <!-- Styles and scripts come straight from the personal-website folder, so style changes
+         made there show up here on the next reload. build_site.sh points these links at
+         https://davidchmura.me/ for the deployed copy, which follows the live site. -->
+    <link rel="icon" type="image/png" href="../media/otter_pfp.png">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../layout.css">
+    <script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem("theme") ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
+    <script src="../main.js" defer></script>
+    <style>
+      /* Only what the route finder needs on top of the site's own styles. */
+      :root {
+        --route: #7d3c98;
+        --route-start: #1e8449;
+        --route-goal: #b03a2e;
+        --map-edge: #5d6168;
+        --map-node: #3d6fa5;
+        --map-building: #7d3c98;
+        --map-faded: #b9b2a6;
+        --map-label-bg: #fffdf8;
+      }
+
+      html[data-theme="dark"] {
+        --route: #c39bd3;
+        --route-start: #58d68d;
+        --route-goal: #f1948a;
+        --map-edge: #9aa0a8;
+        --map-node: #7fa7d6;
+        --map-building: #bb8fce;
+        --map-faded: #4a4e52;
+        --map-label-bg: #1c1e1f;
+      }
+
+      .route-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: center;
+        gap: 0.875rem 1.25rem;
+        margin: 1.5rem 0 1rem;
+      }
+
+      .route-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .route-field span {
+        opacity: 0.7;
+      }
+
+      .route-field select,
+      .route-field input {
+        min-width: 12rem;
+        padding: 0.5rem 0.625rem;
+        font: inherit;
+        font-size: 0.95rem;
+        letter-spacing: normal;
+        text-transform: none;
+        color: inherit;
+        background-color: var(--surface);
+        border: 1px solid var(--rule);
+      }
+
+      .route-field input {
+        min-width: 0;
+        width: 6rem;
+      }
+
+      .route-buttons {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .route-buttons button {
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .map-frame {
+        position: relative;
+        height: 70vh;
+        min-height: 26rem;
+        overflow: hidden;
+        background-color: var(--thumb-bg);
+        border: 1px solid var(--rule);
+        touch-action: none;
+        user-select: none;
+        cursor: grab;
+      }
+
+      .map-frame.is-panning {
+        cursor: grabbing;
+      }
+
+      .map-frame svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .map-frame .node-hit {
+        cursor: pointer;
+      }
+
+      .map-zoom {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+      }
+
+      .map-zoom button {
+        width: 2.25rem;
+        height: 2.25rem;
+        font: inherit;
+        font-size: 1.1rem;
+        color: inherit;
+        background-color: var(--card-bg);
+        border: 1px solid var(--rule);
+        cursor: pointer;
+      }
+
+      .map-message {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        padding: 2rem;
+        text-align: center;
+        background-color: var(--thumb-bg);
+      }
+
+      .map-message[hidden] {
+        display: none;
+      }
+
+      .route-hint {
+        margin: 0.625rem 0 0;
+        font-size: 0.9rem;
+        text-align: center;
+        opacity: 0.7;
+      }
+
+      .route-summary {
+        max-width: 40rem;
+        margin: 2rem auto 1rem;
+        text-align: center;
+      }
+
+      .route-summary .route-total {
+        display: block;
+        margin-top: 0.375rem;
+        font-size: 1.4rem;
+        font-weight: 700;
+      }
+
+      .route-summary.is-error {
+        color: var(--route-goal);
+      }
+
+      .route-steps {
+        max-width: 40rem;
+        margin: 0 auto;
+      }
+
+      .route-steps td:first-child,
+      .route-steps th:first-child {
+        width: 2.5rem;
+        text-align: center;
+      }
+
+      @media screen and (max-width: 600px) {
+        .route-field select {
+          min-width: 0;
+          width: 100%;
+        }
+
+        .route-controls > .route-field {
+          flex: 1 1 100%;
+        }
+
+        .map-frame {
+          height: 60vh;
+        }
+      }
+    </style>
+  </head>
+  <body data-page="project" data-back="../projects.html">
+    <nav class="rail rail-left" aria-label="Primary" data-nav></nav>
+    <nav class="rail rail-right" aria-label="Preferences" data-theme-rail></nav>
+
+    <div class="view">
+      <main class="main">
+        <h1 class="title_block">NURoute Finder</h1>
+
+        <div class="project">
+          <p class="project-blurb">
+            Pick a start and a goal, by tapping the map or from the lists, to get the fastest walking route.
+          </p>
+        </div>
+        <p class="project-actions is-centered">
+          <a class="text-link" href="about.html">How it works</a>
+        </p>
+
+        <form class="route-controls" data-controls onsubmit="return false">
+          <label class="route-field">
+            <span>Start</span>
+            <select data-start></select>
+          </label>
+          <label class="route-field">
+            <span>Goal</span>
+            <select data-goal></select>
+          </label>
+          <label class="route-field">
+            <span>Speed (m/s)</span>
+            <input type="number" data-speed min="0.3" max="5" step="0.1" value="1.6">
+          </label>
+          <div class="route-buttons">
+            <button class="button-link" type="button" data-swap>Swap</button>
+            <button class="button-link" type="button" data-clear>Clear</button>
+          </div>
+        </form>
+
+        <div class="map-frame" data-map>
+          <svg data-svg aria-label="Campus map"></svg>
+          <div class="map-zoom">
+            <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+            <button type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>
+            <button type="button" data-zoom="fit" aria-label="Fit the whole map">&#x2922;</button>
+          </div>
+          <div class="map-message" data-message>
+            <p data-message-text>Loading the map&hellip;</p>
+            <label class="button-link" data-file-label hidden>
+              Open the map file
+              <input type="file" accept=".json,application/json" data-file hidden>
+            </label>
+          </div>
+        </div>
+        <p class="route-hint" data-hint>Tap a point to set the start, then another for the goal. Drag to pan, scroll or pinch to zoom.</p>
+
+        <section class="route-summary" data-summary aria-live="polite"></section>
+        <div class="parts-table-wrap route-steps" data-steps-wrap hidden>
+          <table class="parts-table">
+            <thead><tr><th>#</th><th>Leg</th><th>Distance</th><th>Time</th></tr></thead>
+            <tbody data-steps></tbody>
+          </table>
+        </div>
+      </main>
+
+      <footer class="foot">
+        <span class="legal">&copy; 2026 David Chmura</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // Where the map lives, relative to this page. The background path inside the
+        // map file is relative to the map file, like in the desktop app.
+        var MAP_URL = "Northeastern Map Area.json";
+        var NODE_R = 18, BUILDING_R = 28, MIN_ZOOM = 0.05, MAX_ZOOM = 20;
+        var SVG_NS = "http://www.w3.org/2000/svg";
+
+        var $ = function (sel) { return document.querySelector(sel); };
+        var frame = $("[data-map]"), svg = $("[data-svg]");
+        var startBox = $("[data-start]"), goalBox = $("[data-goal]"), speedBox = $("[data-speed]");
+        var summary = $("[data-summary]"), stepsWrap = $("[data-steps-wrap]"), stepsBody = $("[data-steps]");
+
+        var map = null;          // { nodes: Map(id -> node), edges: Map(id -> edge), ... }
+        var bg = null;           // { src, width, height } once the image has loaded
+        var start = null, goal = null, result = null;
+        var view = { zoom: 1, x: 0, y: 0 };   // screen = world * zoom + (x, y)
+
+        // ------------------------------------------------------------ helpers
+
+        function fmt(v) { return String(Number(v.toFixed(6))); }
+
+        function fmtTime(seconds) {
+          if (seconds === Infinity) return "∞";
+          var s = Math.round(seconds);
+          if (Math.abs(s) < 60) return s + " s";
+          var m = Math.floor(s / 60); s -= m * 60;
+          if (m < 60) return m + " min " + String(s).padStart(2, "0") + " s";
+          var h = Math.floor(m / 60); m -= h * 60;
+          return h + " h " + String(m).padStart(2, "0") + " min";
+        }
+
+        function el(name, attrs, parent) {
+          var node = document.createElementNS(SVG_NS, name);
+          for (var k in attrs) {
+            // theme colors are CSS variables, which only resolve through style
+            if (typeof attrs[k] === "string" && attrs[k].indexOf("var(") === 0) node.style.setProperty(k, attrs[k]);
+            else node.setAttribute(k, attrs[k]);
+          }
+          if (parent) parent.appendChild(node);
+          return node;
+        }
+
+        function edgeTime(e, speed) {
+          return e.weight / speed + (e.kind === "crossing" ? e.wait : 0);
+        }
+
+        // ---------------------------------------------------------- map file
+
+        function parseMap(data) {
+          var m = {
+            directed: !!data.directed,
+            dotScale: Math.min(Math.max(Number(data.dot_scale || 1), 0.1), 3),
+            background: data.background && data.background.path ? data.background : null,
+            nodes: new Map(),
+            edges: new Map()
+          };
+          (data.nodes || []).forEach(function (n) {
+            m.nodes.set(Number(n.id), {
+              id: Number(n.id), name: String(n.name), x: Number(n.x), y: Number(n.y), building: !!n.building
+            });
+          });
+          (data.edges || []).forEach(function (e) {
+            var kind = e.kind || "fixed", weight = Number(e.weight || 0), wait = Number(e.wait || 0);
+            if (kind === "probabilistic") {   // older files, same conversion as weighted_map.py
+              var p = Number(e.p_high || 0);
+              if (!("wait" in e)) {
+                var low = Number(e.low || 0), high = Number(e.high || 0);
+                weight = low; wait = Math.max(high - low, 0);
+              }
+              kind = "crossing"; wait = p * wait;
+            }
+            if (!m.nodes.has(Number(e.src)) || !m.nodes.has(Number(e.dst))) return;
+            m.edges.set(Number(e.id), {
+              id: Number(e.id), src: Number(e.src), dst: Number(e.dst), kind: kind,
+              weight: weight, wait: wait, points: (e.points || []).map(function (p) { return [Number(p[0]), Number(p[1])]; })
+            });
+          });
+          return m;
+        }
+
+        function loadMap(data, baseUrl) {
+          map = parseMap(data);
+          start = goal = result = null;
+          bg = null;
+          fillBoxes();
+          hideMessage();
+          requestAnimationFrame(fitView);
+          if (map.background && baseUrl !== null) {
+            var img = new Image();
+            img.onload = function () {
+              bg = { src: img.src, width: img.naturalWidth, height: img.naturalHeight };
+              render();
+            };
+            img.src = new URL(map.background.path.replace(/\\/g, "/"), baseUrl).href;
+          }
+          update();
+        }
+
+        function showMessage(text, offerFile) {
+          $("[data-message]").hidden = false;
+          $("[data-message-text]").textContent = text;
+          $("[data-file-label]").hidden = !offerFile;
+        }
+
+        function hideMessage() { $("[data-message]").hidden = true; }
+
+        fetch(MAP_URL)
+          .then(function (r) {
+            if (!r.ok) throw new Error(r.status + " " + r.statusText);
+            return r.json();
+          })
+          .then(function (data) { loadMap(data, new URL(MAP_URL, location.href).href); })
+          .catch(function () {
+            // Opened straight from disk (file://), the browser blocks reading the map file.
+            showMessage("The map couldn't be loaded automatically. Open “Northeastern Map Area.json” to continue.", true);
+          });
+
+        $("[data-file]").addEventListener("change", function (event) {
+          var file = event.target.files[0];
+          if (!file) return;
+          file.text().then(function (text) {
+            // A picked file has no folder we can read from, so try the background
+            // next to this page's map location instead.
+            loadMap(JSON.parse(text), new URL(MAP_URL, location.href).href);
+          }).catch(function (err) {
+            showMessage("That file couldn't be read as a map: " + err.message, true);
+          });
+        });
+
+        // ------------------------------------------------------------ search
+
+        // Same search as route_finder.py: breadth-first search with relaxation. A state is
+        // (node, came in through a 0 m door); a building entered on a 0 m edge can't be left
+        // on another 0 m edge, so routes can't jump between a building's doors for free.
+        function findRoute(m, startId, goalId, speed) {
+          var adj = new Map();
+          m.nodes.forEach(function (n) { adj.set(n.id, []); });
+          m.edges.forEach(function (e) {
+            adj.get(e.src).push([e.dst, e]);
+            if (!m.directed) adj.get(e.dst).push([e.src, e]);
+          });
+          function key(node, door) { return node + (door ? "d" : ""); }
+
+          var s0 = key(startId, false);
+          var cost = new Map([[s0, 0]]);
+          var parent = new Map();     // state -> [previous state, edge id]
+          var nodeOf = new Map([[s0, startId]]);
+          var doorOf = new Map([[s0, false]]);
+          var queue = [s0], head = 0;
+          var inQueue = new Set([s0]);
+          var timesQueued = new Map([[s0, 1]]);
+          var limit = 2 * m.nodes.size;
+
+          while (head < queue.length) {
+            var su = queue[head++];
+            inQueue.delete(su);
+            var u = nodeOf.get(su), atDoor = doorOf.get(su);
+            var list = adj.get(u);
+            for (var i = 0; i < list.length; i++) {
+              var v = list[i][0], e = list[i][1];
+              if (atDoor && e.weight === 0) continue;
+              var vDoor = m.nodes.get(v).building && e.weight === 0;
+              var sv = key(v, vDoor);
+              var newCost = cost.get(su) + edgeTime(e, speed);
+              if (newCost < (cost.has(sv) ? cost.get(sv) : Infinity)) {
+                if (sv === s0) return { path: null, note: "Negative-weight cycle: no fastest route exists." };
+                cost.set(sv, newCost);
+                parent.set(sv, [su, e.id]);
+                nodeOf.set(sv, v); doorOf.set(sv, vDoor);
+                if (!inQueue.has(sv)) {
+                  var t = (timesQueued.get(sv) || 0) + 1;
+                  timesQueued.set(sv, t);
+                  if (t > limit) return { path: null, note: "Negative-weight cycle: no fastest route exists." };
+                  queue.push(sv);
+                  inQueue.add(sv);
+                }
+              }
+            }
+          }
+
+          var ends = [key(goalId, false), key(goalId, true)].filter(function (s) { return cost.has(s); });
+          if (!ends.length) return { path: null };
+          var end = ends.reduce(function (a, b) { return cost.get(b) < cost.get(a) ? b : a; });
+          var states = [end], edges = [];
+          while (states[states.length - 1] !== s0) {
+            var link = parent.get(states[states.length - 1]);
+            states.push(link[0]);
+            edges.push(link[1]);
+          }
+          states.reverse(); edges.reverse();
+          return { path: states.map(function (s) { return nodeOf.get(s); }), edges: edges, cost: cost.get(end) };
+        }
+
+        function speed() {
+          var v = Number(speedBox.value);
+          return v >= 0.1 && v <= 10 ? v : 1.6;
+        }
+
+        function update() {
+          result = map && start !== null && goal !== null ? findRoute(map, start, goal, speed()) : null;
+          startBox.value = start === null ? "" : String(start);
+          goalBox.value = goal === null ? "" : String(goal);
+          showResult();
+          render();
+        }
+
+        // ---------------------------------------------------------- controls
+
+        function nodeLabel(n) {
+          var dupes = 0;
+          map.nodes.forEach(function (o) { if (o.name === n.name) dupes++; });
+          return dupes > 1 ? n.name + " (#" + n.id + ")" : n.name;
+        }
+
+        function fillBoxes() {
+          var nodes = Array.from(map.nodes.values()).sort(function (a, b) {
+            return a.name.localeCompare(b.name, undefined, { numeric: true }) || a.id - b.id;
+          });
+          [startBox, goalBox].forEach(function (box) {
+            box.innerHTML = "";
+            box.appendChild(new Option("Choose…", ""));
+            [["Buildings", true], ["Path points", false]].forEach(function (group) {
+              var og = document.createElement("optgroup");
+              og.label = group[0];
+              nodes.forEach(function (n) {
+                if (n.building === group[1]) og.appendChild(new Option(nodeLabel(n), String(n.id)));
+              });
+              box.appendChild(og);
+            });
+          });
+        }
+
+        startBox.addEventListener("change", function () { start = startBox.value === "" ? null : Number(startBox.value); update(); });
+        goalBox.addEventListener("change", function () { goal = goalBox.value === "" ? null : Number(goalBox.value); update(); });
+        speedBox.addEventListener("change", update);
+        $("[data-swap]").addEventListener("click", function () { var t = start; start = goal; goal = t; update(); });
+        $("[data-clear]").addEventListener("click", function () { start = goal = null; update(); });
+
+        function pickNode(id) {
+          if (start === null || goal !== null) { start = id; goal = null; }   // first pick, or start over
+          else if (id !== start) goal = id;
+          update();
+        }
+
+        function showResult() {
+          stepsBody.innerHTML = "";
+          stepsWrap.hidden = true;
+          summary.className = "route-summary";
+          if (!map) { summary.textContent = ""; return; }
+          if (!result) {
+            summary.textContent = start === null ? "" : "Start: " + map.nodes.get(start).name + ". Now pick a goal.";
+            return;
+          }
+          if (!result.path) {
+            summary.className = "route-summary is-error";
+            summary.textContent = result.note ||
+              "No route from " + map.nodes.get(start).name + " to " + map.nodes.get(goal).name + ".";
+            return;
+          }
+          var s = speed(), dist = 0, waits = 0, crossings = 0;
+          result.edges.forEach(function (eid) {
+            var e = map.edges.get(eid);
+            dist += e.weight;
+            if (e.kind === "crossing") { crossings++; waits += e.wait; }
+          });
+          summary.innerHTML = "";
+          summary.appendChild(document.createTextNode(
+            map.nodes.get(start).name + " → " + map.nodes.get(goal).name));
+          var total = document.createElement("span");
+          total.className = "route-total";
+          total.textContent = fmtTime(result.cost) + " · " + Math.round(dist) + " m";
+          summary.appendChild(total);
+          if (crossings) {
+            summary.appendChild(document.createTextNode(
+              crossings + " street crossing" + (crossings === 1 ? "" : "s") + ", about " +
+              fmtTime(waits) + " waiting for walk signals"));
+          }
+
+          result.edges.forEach(function (eid, i) {
+            var e = map.edges.get(eid);
+            var a = map.nodes.get(result.path[i]), b = map.nodes.get(result.path[i + 1]);
+            var row = stepsBody.insertRow();
+            var time = fmtTime(edgeTime(e, s)) + (e.kind === "crossing" ? " (incl. " + fmtTime(e.wait) + " wait)" : "");
+            [String(i + 1), a.name + " → " + b.name, Math.round(e.weight) + " m", time].forEach(function (text) {
+              row.insertCell().textContent = text;
+            });
+          });
+          stepsWrap.hidden = result.edges.length === 0;
+        }
+
+        // ----------------------------------------------------------- drawing
+
+        function w2s(x, y) { return [x * view.zoom + view.x, y * view.zoom + view.y]; }
+
+        function radius(n) { return (n.building ? BUILDING_R : NODE_R) * map.dotScale; }
+
+        // Smooth line through drawn waypoints, close to Tk's smooth=True.
+        function edgePath(e) {
+          var a = map.nodes.get(e.src), b = map.nodes.get(e.dst);
+          var pts = [w2s(a.x, a.y)].concat(e.points.map(function (p) { return w2s(p[0], p[1]); }), [w2s(b.x, b.y)]);
+          var d = "M" + pts[0][0] + " " + pts[0][1];
+          if (pts.length === 2) return d + "L" + pts[1][0] + " " + pts[1][1];
+          for (var i = 1; i < pts.length - 1; i++) {
+            var end = i < pts.length - 2
+              ? [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2]
+              : pts[pts.length - 1];
+            d += "Q" + pts[i][0] + " " + pts[i][1] + " " + end[0] + " " + end[1];
+          }
+          return d;
+        }
+
+        function labelBox(parent, x, y, text, color, size, weight) {
+          var g = el("g", {}, parent);
+          var t = el("text", {
+            x: x, y: y, "text-anchor": "middle", "dominant-baseline": "central",
+            fill: color, "font-size": size, "font-weight": weight || 700
+          }, null);
+          t.textContent = text;
+          var box = el("rect", { fill: "var(--map-label-bg)", stroke: color, "stroke-width": 1 }, g);
+          g.appendChild(t);
+          var bb = t.getBBox();
+          box.setAttribute("x", bb.x - 4); box.setAttribute("y", bb.y - 1);
+          box.setAttribute("width", bb.width + 8); box.setAttribute("height", bb.height + 2);
+          return g;
+        }
+
+        function render() {
+          svg.innerHTML = "";
+          if (!map) return;
+          if (bg) {
+            var k = map.background.scale * view.zoom;
+            el("image", {
+              href: bg.src, x: view.x, y: view.y, width: bg.width * k, height: bg.height * k,
+              opacity: Math.max(map.background.opacity, 0.45), preserveAspectRatio: "none"
+            }, svg);
+          }
+          var route = result && result.path ? result : null;
+          var onRoute = new Set(route ? route.edges : []);
+          var routeNodes = new Set(route ? route.path : []);
+
+          var edges = el("g", { fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, svg);
+          map.edges.forEach(function (e) {
+            if (onRoute.has(e.id)) return;
+            el("path", {
+              d: edgePath(e), stroke: route ? "var(--map-faded)" : "var(--map-edge)",
+              "stroke-width": 2, "stroke-dasharray": e.kind === "crossing" ? "6 3" : "none"
+            }, edges);
+          });
+          if (route) {
+            route.edges.forEach(function (eid) {
+              var e = map.edges.get(eid);
+              el("path", {
+                d: edgePath(e), stroke: "var(--route)", "stroke-width": 5,
+                "stroke-dasharray": e.kind === "crossing" ? "10 5" : "none"
+              }, edges);
+            });
+          }
+
+          var nodes = el("g", {}, svg), labels = el("g", {}, svg);
+          var showNames = view.zoom >= 1.3;
+          map.nodes.forEach(function (n) {
+            var p = w2s(n.x, n.y), r = radius(n);
+            var fill = n.building ? "var(--map-building)" : "var(--map-node)", stroke = "none", sw = 0;
+            if (n.id === start) { fill = "var(--route-start)"; r *= 1.5; stroke = "#fff"; sw = 2; }
+            else if (n.id === goal) { fill = "var(--route-goal)"; r *= 1.5; stroke = "#fff"; sw = 2; }
+            else if (routeNodes.has(n.id)) fill = "var(--route)";
+            else if (route) fill = "var(--map-faded)";
+            el("circle", { cx: p[0], cy: p[1], r: r, fill: fill, stroke: stroke, "stroke-width": sw }, nodes);
+            // larger invisible target, easier to tap
+            el("circle", { cx: p[0], cy: p[1], r: Math.max(r, 11), fill: "transparent", class: "node-hit", "data-node": n.id }, nodes);
+
+            var isEnd = n.id === start || n.id === goal;
+            if (isEnd || (n.building && showNames)) {
+              var color = n.id === start ? "var(--route-start)" : n.id === goal ? "var(--route-goal)" : "var(--map-building)";
+              labelBox(labels, p[0], p[1] + r + 11, n.name, color, isEnd ? 13 : 11).style.pointerEvents = "none";
+            }
+          });
+        }
+
+        // ---------------------------------------------------------- zoom/pan
+
+        function clampZoom(z) { return Math.min(Math.max(z, MIN_ZOOM), MAX_ZOOM); }
+
+        function zoomAt(factor, cx, cy) {
+          var z = clampZoom(view.zoom * factor);
+          if (z === view.zoom) return;
+          var wx = (cx - view.x) / view.zoom, wy = (cy - view.y) / view.zoom;
+          view.zoom = z;
+          view.x = cx - wx * z; view.y = cy - wy * z;
+          render();
+        }
+
+        function fitView() {
+          if (!map || !map.nodes.size) return;
+          var xs = [], ys = [];
+          map.nodes.forEach(function (n) { xs.push(n.x); ys.push(n.y); });
+          var pad = 30, w = frame.clientWidth, h = frame.clientHeight;
+          var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+          var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+          view.zoom = clampZoom(Math.min((w - 2 * pad) / Math.max(x1 - x0, 1), (h - 2 * pad) / Math.max(y1 - y0, 1)));
+          view.x = w / 2 - (x0 + x1) / 2 * view.zoom;
+          view.y = h / 2 - (y0 + y1) / 2 * view.zoom;
+          render();
+        }
+
+        document.querySelectorAll("[data-zoom]").forEach(function (button) {
+          button.addEventListener("click", function () {
+            var kind = button.dataset.zoom;
+            if (kind === "fit") return fitView();
+            zoomAt(kind === "in" ? 1.3 : 1 / 1.3, frame.clientWidth / 2, frame.clientHeight / 2);
+          });
+        });
+
+        frame.addEventListener("wheel", function (event) {
+          if (!map) return;
+          event.preventDefault();
+          var r = frame.getBoundingClientRect();
+          zoomAt(event.deltaY < 0 ? 1.15 : 1 / 1.15, event.clientX - r.left, event.clientY - r.top);
+        }, { passive: false });
+
+        // One pointer pans (or taps a node), two pointers pinch-zoom.
+        var pointers = new Map(), gesture = null;
+
+        function local(event) {
+          var r = frame.getBoundingClientRect();
+          return [event.clientX - r.left, event.clientY - r.top];
+        }
+
+        function beginGesture() {
+          var pts = Array.from(pointers.values());
+          if (pts.length === 1) {
+            gesture = { kind: "pan", sx: pts[0][0], sy: pts[0][1], vx: view.x, vy: view.y, moved: false };
+          } else if (pts.length === 2) {
+            var mx = (pts[0][0] + pts[1][0]) / 2, my = (pts[0][1] + pts[1][1]) / 2;
+            gesture = {
+              kind: "pinch", dist: Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]) || 1,
+              zoom: view.zoom, wx: (mx - view.x) / view.zoom, wy: (my - view.y) / view.zoom, moved: true
+            };
+          }
+        }
+
+        svg.addEventListener("pointerdown", function (event) {
+          if (!map || event.button > 0) return;
+          svg.setPointerCapture(event.pointerId);
+          pointers.set(event.pointerId, local(event));
+          var hit = event.target.closest ? event.target.closest("[data-node]") : null;
+          beginGesture();
+          if (gesture && gesture.kind === "pan") gesture.node = hit ? Number(hit.dataset.node) : null;
+        });
+
+        svg.addEventListener("pointermove", function (event) {
+          if (!pointers.has(event.pointerId) || !gesture) return;
+          pointers.set(event.pointerId, local(event));
+          var pts = Array.from(pointers.values());
+          if (gesture.kind === "pan") {
+            var dx = pts[0][0] - gesture.sx, dy = pts[0][1] - gesture.sy;
+            if (!gesture.moved && Math.hypot(dx, dy) < 5) return;
+            gesture.moved = true;
+            frame.classList.add("is-panning");
+            view.x = gesture.vx + dx; view.y = gesture.vy + dy;
+            render();
+          } else if (pts.length === 2) {
+            var mx = (pts[0][0] + pts[1][0]) / 2, my = (pts[0][1] + pts[1][1]) / 2;
+            var d = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
+            view.zoom = clampZoom(gesture.zoom * d / gesture.dist);
+            view.x = mx - gesture.wx * view.zoom; view.y = my - gesture.wy * view.zoom;
+            render();
+          }
+        });
+
+        function endPointer(event) {
+          if (!pointers.has(event.pointerId)) return;
+          var tap = gesture && gesture.kind === "pan" && !gesture.moved && event.type === "pointerup" ? gesture.node : null;
+          pointers.delete(event.pointerId);
+          frame.classList.remove("is-panning");
+          gesture = null;
+          if (pointers.size) beginGesture();   // pinch -> pan with the remaining finger
+          if (gesture) gesture.moved = true;   // ...which shouldn't count as a tap
+          if (tap !== null && tap !== undefined) pickNode(tap);
+        }
+
+        svg.addEventListener("pointerup", endPointer);
+        svg.addEventListener("pointercancel", endPointer);
+
+        var lastSize = [0, 0];
+        new ResizeObserver(function () {
+          var size = [frame.clientWidth, frame.clientHeight];
+          if (!map) return;
+          // keep the same world point in the middle when the frame changes size
+          view.x += (size[0] - lastSize[0]) / 2; view.y += (size[1] - lastSize[1]) / 2;
+          lastSize = size;
+          render();
+        }).observe(frame);
+        lastSize = [frame.clientWidth, frame.clientHeight];
+
+        // redraw when the site's theme toggle flips, so the map colors follow
+        new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,2612 @@
+{
+  "version": 1,
+  "directed": false,
+  "background": {
+    "path": "northeastern_map.jpg",
+    "opacity": 0.35,
+    "scale": 1.837
+  },
+  "dot_scale": 0.3,
+  "length_ratio": 0.8633740230197848,
+  "nodes": [
+    {
+      "id": 1,
+      "name": "A",
+      "x": 129.85910606866307,
+      "y": 562.4693411849361,
+      "building": false
+    },
+    {
+      "id": 2,
+      "name": "B",
+      "x": 174.8397929783384,
+      "y": 527.7854380256683,
+      "building": false
+    },
+    {
+      "id": 3,
+      "name": "C",
+      "x": 196.5262414483999,
+      "y": 548.619885024955,
+      "building": false
+    },
+    {
+      "id": 4,
+      "name": "D",
+      "x": 182.3551082947863,
+      "y": 563.6647358326774,
+      "building": false
+    },
+    {
+      "id": 5,
+      "name": "E",
+      "x": 181.6109393894512,
+      "y": 585.9081401723267,
+      "building": false
+    },
+    {
+      "id": 6,
+      "name": "F",
+      "x": 204.48106921317253,
+      "y": 596.3488516135908,
+      "building": false
+    },
+    {
+      "id": 7,
+      "name": "G",
+      "x": 232.2132190862337,
+      "y": 576.9421675108346,
+      "building": false
+    },
+    {
+      "id": 8,
+      "name": "H",
+      "x": 254.19874274300153,
+      "y": 602.3149724371702,
+      "building": false
+    },
+    {
+      "id": 9,
+      "name": "I",
+      "x": 222.37943168391098,
+      "y": 527.7384621424268,
+      "building": false
+    },
+    {
+      "id": 10,
+      "name": "J",
+      "x": 250.6390426395947,
+      "y": 532.5034165880228,
+      "building": false
+    },
+    {
+      "id": 11,
+      "name": "K",
+      "x": 251.9938826067536,
+      "y": 556.0776320165876,
+      "building": false
+    },
+    {
+      "id": 12,
+      "name": "L",
+      "x": 159.8871606163278,
+      "y": 602.2808395952669,
+      "building": false
+    },
+    {
+      "id": 13,
+      "name": "M",
+      "x": 195.85804641364427,
+      "y": 655.6921548700701,
+      "building": false
+    },
+    {
+      "id": 14,
+      "name": "N",
+      "x": 301.43053259633905,
+      "y": 561.0493034074123,
+      "building": false
+    },
+    {
+      "id": 15,
+      "name": "O",
+      "x": 273.09145868433654,
+      "y": 518.7892809070576,
+      "building": false
+    },
+    {
+      "id": 16,
+      "name": "P",
+      "x": 264.65239662982316,
+      "y": 494.6848970839075,
+      "building": false
+    },
+    {
+      "id": 17,
+      "name": "Q",
+      "x": 271.10275174314336,
+      "y": 480.5066722890893,
+      "building": false
+    },
+    {
+      "id": 18,
+      "name": "R",
+      "x": 233.83385189685976,
+      "y": 482.14246608793405,
+      "building": false
+    },
+    {
+      "id": 19,
+      "name": "S",
+      "x": 259.6354242314338,
+      "y": 460.6411558091224,
+      "building": false
+    },
+    {
+      "id": 20,
+      "name": "T",
+      "x": 320.8865668086518,
+      "y": 413.77985718274437,
+      "building": false
+    },
+    {
+      "id": 21,
+      "name": "U",
+      "x": 362.58327103802867,
+      "y": 412.3934595532236,
+      "building": false
+    },
+    {
+      "id": 22,
+      "name": "V",
+      "x": 378.492926567574,
+      "y": 460.6196028771577,
+      "building": false
+    },
+    {
+      "id": 23,
+      "name": "W",
+      "x": 369.04656859690647,
+      "y": 578.9476658781507,
+      "building": false
+    },
+    {
+      "id": 25,
+      "name": "Y",
+      "x": 315.8486579199895,
+      "y": 661.4790039376668,
+      "building": false
+    },
+    {
+      "id": 26,
+      "name": "Z",
+      "x": 257.1818031547913,
+      "y": 749.9764628207623,
+      "building": false
+    },
+    {
+      "id": 27,
+      "name": "AA",
+      "x": 291.48699789037323,
+      "y": 799.6941363505913,
+      "building": false
+    },
+    {
+      "id": 28,
+      "name": "AB",
+      "x": 387.93928453824145,
+      "y": 754.4510534384469,
+      "building": false
+    },
+    {
+      "id": 29,
+      "name": "AC",
+      "x": 430.6964837738944,
+      "y": 733.0724538206205,
+      "building": false
+    },
+    {
+      "id": 30,
+      "name": "AD",
+      "x": 416.278358450244,
+      "y": 697.7729056144419,
+      "building": false
+    },
+    {
+      "id": 31,
+      "name": "AE",
+      "x": 361.09174083213384,
+      "y": 690.3152545849675,
+      "building": false
+    },
+    {
+      "id": 32,
+      "name": "AF",
+      "x": 285.8423360070647,
+      "y": 879.5568876054576,
+      "building": false
+    },
+    {
+      "id": 33,
+      "name": "AG",
+      "x": 412.5003398846192,
+      "y": 823.6031686857757,
+      "building": false
+    },
+    {
+      "id": 34,
+      "name": "AH",
+      "x": 301.83072568735366,
+      "y": 972.7044404937982,
+      "building": false
+    },
+    {
+      "id": 35,
+      "name": "AI",
+      "x": 413.3226085779951,
+      "y": 958.9823625995655,
+      "building": false
+    },
+    {
+      "id": 36,
+      "name": "AJ",
+      "x": 432.622881091828,
+      "y": 410.5971215737222,
+      "building": false
+    },
+    {
+      "id": 37,
+      "name": "AK",
+      "x": 429.63982068003827,
+      "y": 466.28091592713065,
+      "building": false
+    },
+    {
+      "id": 38,
+      "name": "AL",
+      "x": 489.30102891583306,
+      "y": 470.75550654481526,
+      "building": false
+    },
+    {
+      "id": 39,
+      "name": "AM",
+      "x": 494.76997300411426,
+      "y": 412.08865177961707,
+      "building": false
+    },
+    {
+      "id": 40,
+      "name": "X",
+      "x": 413.2329884151947,
+      "y": 507.0494082215904,
+      "building": false
+    },
+    {
+      "id": 41,
+      "name": "AN",
+      "x": 475.3800803274809,
+      "y": 546.8235470454536,
+      "building": false
+    },
+    {
+      "id": 42,
+      "name": "AO",
+      "x": 463.071000466448,
+      "y": 616.7439226376181,
+      "building": false
+    },
+    {
+      "id": 43,
+      "name": "AP",
+      "x": 407.03918239833075,
+      "y": 601.3065850066062,
+      "building": false
+    },
+    {
+      "id": 44,
+      "name": "AQ",
+      "x": 379.24339836382546,
+      "y": 652.8372756487922,
+      "building": false
+    },
+    {
+      "id": 45,
+      "name": "AR",
+      "x": 489.64037378915623,
+      "y": 441.11704880569215,
+      "building": false
+    },
+    {
+      "id": 46,
+      "name": "AS",
+      "x": 480.45395051624945,
+      "y": 525.41340347756,
+      "building": false
+    },
+    {
+      "id": 47,
+      "name": "AT",
+      "x": 456.40785961146247,
+      "y": 729.2077860457676,
+      "building": false
+    },
+    {
+      "id": 48,
+      "name": "AU",
+      "x": 457.92014694605604,
+      "y": 669.4724363293216,
+      "building": false
+    },
+    {
+      "id": 49,
+      "name": "AV",
+      "x": 578.146990046245,
+      "y": 696.6936083520059,
+      "building": false
+    },
+    {
+      "id": 50,
+      "name": "AW",
+      "x": 584.9522830519161,
+      "y": 646.0319826431212,
+      "building": false
+    },
+    {
+      "id": 55,
+      "name": "AX",
+      "x": 550.9258180235607,
+      "y": 590.8334949304558,
+      "building": false
+    },
+    {
+      "id": 56,
+      "name": "AY",
+      "x": 547.9012433543736,
+      "y": 553.0263115656165,
+      "building": false
+    },
+    {
+      "id": 57,
+      "name": "AZ",
+      "x": 610.6611677400068,
+      "y": 549.2455932291325,
+      "building": false
+    },
+    {
+      "id": 58,
+      "name": "BA",
+      "x": 612.1734550746004,
+      "y": 592.3457822650494,
+      "building": false
+    },
+    {
+      "id": 59,
+      "name": "BB",
+      "x": 549.4135306889672,
+      "y": 524.2928522083386,
+      "building": false
+    },
+    {
+      "id": 60,
+      "name": "BC",
+      "x": 610.6611677400068,
+      "y": 524.2928522083386,
+      "building": false
+    },
+    {
+      "id": 61,
+      "name": "BD",
+      "x": 599.3190127305551,
+      "y": 416.1643077848982,
+      "building": false
+    },
+    {
+      "id": 62,
+      "name": "BE",
+      "x": 668.8842301218594,
+      "y": 417.67659511949176,
+      "building": false
+    },
+    {
+      "id": 63,
+      "name": "BF",
+      "x": 725.5950051691184,
+      "y": 415.4081641176014,
+      "building": false
+    },
+    {
+      "id": 64,
+      "name": "BG",
+      "x": 679.4702414640144,
+      "y": 443.3854798075825,
+      "building": false
+    },
+    {
+      "id": 65,
+      "name": "BH",
+      "x": 711.9844191577762,
+      "y": 441.87319247298893,
+      "building": false
+    },
+    {
+      "id": 66,
+      "name": "BI",
+      "x": 679.4702414640144,
+      "y": 463.8013588245957,
+      "building": false
+    },
+    {
+      "id": 67,
+      "name": "BJ",
+      "x": 714.2528501596665,
+      "y": 464.5575024918925,
+      "building": false
+    },
+    {
+      "id": 68,
+      "name": "BK",
+      "x": 666.615799119969,
+      "y": 491.7786745145768,
+      "building": false
+    },
+    {
+      "id": 69,
+      "name": "BL",
+      "x": 696.1054021445437,
+      "y": 492.5348181818736,
+      "building": false
+    },
+    {
+      "id": 70,
+      "name": "BM",
+      "x": 729.3757235056023,
+      "y": 494.80324918376397,
+      "building": false
+    },
+    {
+      "id": 71,
+      "name": "BN",
+      "x": 665.2166286766478,
+      "y": 558.9672543828702,
+      "building": false
+    },
+    {
+      "id": 72,
+      "name": "BO",
+      "x": 731.8383112066186,
+      "y": 556.9785474416772,
+      "building": false
+    },
+    {
+      "id": 73,
+      "name": "BP",
+      "x": 664.2222752060512,
+      "y": 603.2159838244181,
+      "building": false
+    },
+    {
+      "id": 74,
+      "name": "BQ",
+      "x": 633.8944943528555,
+      "y": 611.1708115891907,
+      "building": false
+    },
+    {
+      "id": 75,
+      "name": "BR",
+      "x": 639.3959893532889,
+      "y": 594.2478478855348,
+      "building": false
+    },
+    {
+      "id": 76,
+      "name": "BS",
+      "x": 735.815725089005,
+      "y": 647.4647132659659,
+      "building": false
+    },
+    {
+      "id": 77,
+      "name": "BT",
+      "x": 806.4148215013621,
+      "y": 623.1030532363496,
+      "building": false
+    },
+    {
+      "id": 78,
+      "name": "BU",
+      "x": 804.426114560169,
+      "y": 587.3063282948727,
+      "building": false
+    },
+    {
+      "id": 79,
+      "name": "BV",
+      "x": 736.8100785596016,
+      "y": 590.2893887066625,
+      "building": false
+    },
+    {
+      "id": 80,
+      "name": "BW",
+      "x": 801.9402308836775,
+      "y": 559.9616078534668,
+      "building": false
+    },
+    {
+      "id": 81,
+      "name": "BX",
+      "x": 778.2580393551082,
+      "y": 490.943657058524,
+      "building": false
+    },
+    {
+      "id": 82,
+      "name": "BY",
+      "x": 509.8852530647513,
+      "y": 384.19478103892345,
+      "building": false
+    },
+    {
+      "id": 83,
+      "name": "BZ",
+      "x": 522.4638244677981,
+      "y": 311.0103656030152,
+      "building": false
+    },
+    {
+      "id": 84,
+      "name": "CA",
+      "x": 577.9238892903222,
+      "y": 307.579846129457,
+      "building": false
+    },
+    {
+      "id": 85,
+      "name": "CB",
+      "x": 627.094668411323,
+      "y": 304.1493266558988,
+      "building": false
+    },
+    {
+      "id": 86,
+      "name": "CC",
+      "x": 665.4021358660563,
+      "y": 306.43633963827097,
+      "building": false
+    },
+    {
+      "id": 87,
+      "name": "CD",
+      "x": 668.2609020940214,
+      "y": 385.91004077570256,
+      "building": false
+    },
+    {
+      "id": 88,
+      "name": "CE",
+      "x": 663.6868761292772,
+      "y": 357.89413174164395,
+      "building": false
+    },
+    {
+      "id": 89,
+      "name": "CF",
+      "x": 601.990970041419,
+      "y": 739.4992515480144,
+      "building": false
+    },
+    {
+      "id": 90,
+      "name": "CG",
+      "x": 670.7800471230435,
+      "y": 800.3308934043836,
+      "building": false
+    },
+    {
+      "id": 91,
+      "name": "CH",
+      "x": 693.9475621357959,
+      "y": 820.2806979986982,
+      "building": false
+    },
+    {
+      "id": 92,
+      "name": "CI",
+      "x": 657.909205449292,
+      "y": 826.0725767518863,
+      "building": false
+    },
+    {
+      "id": 93,
+      "name": "CJ",
+      "x": 411.5561874327234,
+      "y": 911.6731645914927,
+      "building": false
+    },
+    {
+      "id": 94,
+      "name": "CK",
+      "x": 564.8209717523017,
+      "y": 853.1911626309568,
+      "building": false
+    },
+    {
+      "id": 95,
+      "name": "Behrakis Health Center",
+      "x": 279.408667143852,
+      "y": 649.8385768990365,
+      "building": true
+    },
+    {
+      "id": 96,
+      "name": "Admissions Visitor Center",
+      "x": 295.6052948105019,
+      "y": 594.5176598838789,
+      "building": true
+    },
+    {
+      "id": 97,
+      "name": "Holmes Hall",
+      "x": 397.7294448490627,
+      "y": 563.0740461359886,
+      "building": true
+    },
+    {
+      "id": 98,
+      "name": "Shillman Hall",
+      "x": 418.87343282559596,
+      "y": 626.5060100655884,
+      "building": true
+    },
+    {
+      "id": 99,
+      "name": "Ryder Hall",
+      "x": 335.3772559304522,
+      "y": 730.7164123691484,
+      "building": true
+    },
+    {
+      "id": 100,
+      "name": "Nightingale Hall",
+      "x": 457.32232998408705,
+      "y": 582.2848420449504,
+      "building": true
+    },
+    {
+      "id": 101,
+      "name": "Kariotis Hall",
+      "x": 461.8604928687921,
+      "y": 506.36761761141713,
+      "building": true
+    },
+    {
+      "id": 102,
+      "name": "School of Law",
+      "x": 461.17836703657224,
+      "y": 439.19757759550686,
+      "building": true
+    },
+    {
+      "id": 103,
+      "name": "Cargill Hall / Stearns Center",
+      "x": 395.67796950057254,
+      "y": 434.60105847017354,
+      "building": true
+    },
+    {
+      "id": 104,
+      "name": "Khoury",
+      "x": 327.36009726237387,
+      "y": 443.1205151473488,
+      "building": true
+    },
+    {
+      "id": 105,
+      "name": "Ruggles",
+      "x": 430.493982305497,
+      "y": 783.0712457564118,
+      "building": true
+    },
+    {
+      "id": 106,
+      "name": "International Village",
+      "x": 354.8684930813278,
+      "y": 953.0216101155528,
+      "building": true
+    },
+    {
+      "id": 107,
+      "name": "EXP Makerspace",
+      "x": 581.4707101561099,
+      "y": 800.5389704522003,
+      "building": true
+    },
+    {
+      "id": 108,
+      "name": "ISEC",
+      "x": 660.8257021030014,
+      "y": 760.4762560712454,
+      "building": true
+    },
+    {
+      "id": 109,
+      "name": "Egan Center",
+      "x": 512.9018336194755,
+      "y": 680.3508273093355,
+      "building": true
+    },
+    {
+      "id": 110,
+      "name": "Snell Engineering",
+      "x": 549.3859269685839,
+      "y": 623.5593006224182,
+      "building": true
+    },
+    {
+      "id": 111,
+      "name": "Snell Library",
+      "x": 632.1095774280227,
+      "y": 654.4350293150255,
+      "building": true
+    },
+    {
+      "id": 112,
+      "name": "Curry Student Center",
+      "x": 697.972877382313,
+      "y": 576.7105631327556,
+      "building": true
+    },
+    {
+      "id": 113,
+      "name": "Ell Hall",
+      "x": 696.9597279584374,
+      "y": 516.9347471240982,
+      "building": true
+    },
+    {
+      "id": 114,
+      "name": "Richards Hall",
+      "x": 649.5718925853907,
+      "y": 455.4800950286996,
+      "building": true
+    },
+    {
+      "id": 115,
+      "name": "Hayden Hall",
+      "x": 641.4666971943863,
+      "y": 528.4268535477393,
+      "building": true
+    },
+    {
+      "id": 116,
+      "name": "Dodge Hall",
+      "x": 745.64370686381,
+      "y": 451.8591237658794,
+      "building": true
+    },
+    {
+      "id": 117,
+      "name": "Hastings Hall",
+      "x": 775.991820745702,
+      "y": 462.3528808862407,
+      "building": true
+    },
+    {
+      "id": 118,
+      "name": "East Village",
+      "x": 820.4822954463239,
+      "y": 462.3528808862407,
+      "building": true
+    },
+    {
+      "id": 119,
+      "name": "CL",
+      "x": 813.3039633730875,
+      "y": 491.5229285298956,
+      "building": false
+    },
+    {
+      "id": 120,
+      "name": "Mugar Hall",
+      "x": 768.2300898918604,
+      "y": 532.2353222852984,
+      "building": true
+    },
+    {
+      "id": 121,
+      "name": "Robinson Hall",
+      "x": 774.4506422319656,
+      "y": 606.1190657189488,
+      "building": true
+    },
+    {
+      "id": 122,
+      "name": "Hurtig Hall",
+      "x": 833.0562610799653,
+      "y": 570.1129992371712,
+      "building": true
+    },
+    {
+      "id": 123,
+      "name": "Marino Recreation Center",
+      "x": 549.4361603698547,
+      "y": 352.1409430969669,
+      "building": true
+    },
+    {
+      "id": 124,
+      "name": "Speare Hall",
+      "x": 622.9996185382099,
+      "y": 333.63995361750034,
+      "building": true
+    },
+    {
+      "id": 125,
+      "name": "Stetson West",
+      "x": 577.1876445890546,
+      "y": 260.0764954491451,
+      "building": true
+    },
+    {
+      "id": 126,
+      "name": "Stetson East",
+      "x": 626.0831167847876,
+      "y": 233.2060107289675,
+      "building": true
+    },
+    {
+      "id": 127,
+      "name": "Cabot Center",
+      "x": 551.1494456018501,
+      "y": 459.26216774529667,
+      "building": true
+    },
+    {
+      "id": 128,
+      "name": "CM",
+      "x": 508.0682614583331,
+      "y": 415.7918453157566,
+      "building": false
+    },
+    {
+      "id": 129,
+      "name": "CN",
+      "x": 492.5127605560659,
+      "y": 386.5855987237448,
+      "building": false
+    },
+    {
+      "id": 130,
+      "name": "West Village A",
+      "x": 193.9706180186417,
+      "y": 530.7114342470906,
+      "building": true
+    },
+    {
+      "id": 131,
+      "name": "West Village B",
+      "x": 272.2591941470573,
+      "y": 558.4733406756068,
+      "building": true
+    },
+    {
+      "id": 132,
+      "name": "West Village C",
+      "x": 198.9677611757746,
+      "y": 614.5523916612094,
+      "building": true
+    },
+    {
+      "id": 133,
+      "name": "West Village E",
+      "x": 235.61347766141594,
+      "y": 680.6257289610779,
+      "building": true
+    },
+    {
+      "id": 134,
+      "name": "West Village G",
+      "x": 340.3885782370217,
+      "y": 491.61475785240776,
+      "building": true
+    },
+    {
+      "id": 137,
+      "name": "Willis Hall",
+      "x": 357.2775340128095,
+      "y": 559.170580955559,
+      "building": true
+    },
+    {
+      "id": 138,
+      "name": "Forsyth Hall",
+      "x": 514.9186548976846,
+      "y": 561.5980319089194,
+      "building": true
+    },
+    {
+      "id": 139,
+      "name": "Churchill Hall",
+      "x": 584.4441249099687,
+      "y": 569.3230841325066,
+      "building": true
+    },
+    {
+      "id": 140,
+      "name": "Dana Research Center",
+      "x": 505.26233961820077,
+      "y": 627.2609758094098,
+      "building": true
+    },
+    {
+      "id": 141,
+      "name": "Cullinane Hall",
+      "x": 833.9521439360124,
+      "y": 524.2108692851521,
+      "building": true
+    },
+    {
+      "id": 142,
+      "name": "CO",
+      "x": 697.3444314145452,
+      "y": 472.58683545794594,
+      "building": false
+    },
+    {
+      "id": 143,
+      "name": "CP",
+      "x": 694.459062607486,
+      "y": 436.71934410336814,
+      "building": false
+    },
+    {
+      "id": 144,
+      "name": "CQ",
+      "x": 617.8624370284547,
+      "y": 609.7746421701124,
+      "building": false
+    }
+  ],
+  "edges": [
+    {
+      "id": 0,
+      "src": 134,
+      "dst": 22,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 1,
+      "src": 20,
+      "dst": 104,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 2,
+      "src": 22,
+      "dst": 103,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 3,
+      "src": 37,
+      "dst": 102,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 4,
+      "src": 46,
+      "dst": 101,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 5,
+      "src": 137,
+      "dst": 23,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 6,
+      "src": 41,
+      "dst": 100,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 7,
+      "src": 44,
+      "dst": 98,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 8,
+      "src": 23,
+      "dst": 97,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 9,
+      "src": 31,
+      "dst": 99,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 10,
+      "src": 26,
+      "dst": 133,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 11,
+      "src": 96,
+      "dst": 8,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 12,
+      "src": 25,
+      "dst": 95,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 13,
+      "src": 11,
+      "dst": 131,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 14,
+      "src": 14,
+      "dst": 131,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 15,
+      "src": 130,
+      "dst": 3,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 16,
+      "src": 2,
+      "dst": 130,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 17,
+      "src": 6,
+      "dst": 132,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 18,
+      "src": 29,
+      "dst": 105,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 19,
+      "src": 34,
+      "dst": 106,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 20,
+      "src": 35,
+      "dst": 106,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 21,
+      "src": 94,
+      "dst": 107,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 22,
+      "src": 90,
+      "dst": 108,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 23,
+      "src": 89,
+      "dst": 107,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 24,
+      "src": 48,
+      "dst": 109,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 25,
+      "src": 50,
+      "dst": 111,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 26,
+      "src": 50,
+      "dst": 110,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 27,
+      "src": 140,
+      "dst": 42,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 28,
+      "src": 56,
+      "dst": 138,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 29,
+      "src": 57,
+      "dst": 139,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 30,
+      "src": 60,
+      "dst": 115,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 31,
+      "src": 71,
+      "dst": 112,
+      "kind": "fixed",
+      "weight": 28.05,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 32,
+      "src": 72,
+      "dst": 112,
+      "kind": "fixed",
+      "weight": 29.45,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 33,
+      "src": 69,
+      "dst": 113,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 34,
+      "src": 113,
+      "dst": 112,
+      "kind": "fixed",
+      "weight": 10.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 35,
+      "src": 66,
+      "dst": 114,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 36,
+      "src": 67,
+      "dst": 116,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 37,
+      "src": 81,
+      "dst": 117,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 38,
+      "src": 61,
+      "dst": 127,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 39,
+      "src": 128,
+      "dst": 127,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 40,
+      "src": 119,
+      "dst": 118,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 41,
+      "src": 81,
+      "dst": 120,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 42,
+      "src": 119,
+      "dst": 141,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 43,
+      "src": 80,
+      "dst": 122,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 44,
+      "src": 78,
+      "dst": 121,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 45,
+      "src": 82,
+      "dst": 123,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 46,
+      "src": 88,
+      "dst": 124,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 47,
+      "src": 85,
+      "dst": 124,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 48,
+      "src": 84,
+      "dst": 125,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 49,
+      "src": 85,
+      "dst": 126,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 50,
+      "src": 1,
+      "dst": 2,
+      "kind": "fixed",
+      "weight": 53.5,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 51,
+      "src": 1,
+      "dst": 12,
+      "kind": "fixed",
+      "weight": 47.5,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 52,
+      "src": 12,
+      "dst": 5,
+      "kind": "fixed",
+      "weight": 40.51,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 53,
+      "src": 5,
+      "dst": 4,
+      "kind": "fixed",
+      "weight": 14.5,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 54,
+      "src": 3,
+      "dst": 4,
+      "kind": "fixed",
+      "weight": 14.5,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 55,
+      "src": 9,
+      "dst": 3,
+      "kind": "fixed",
+      "weight": 28.69,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 56,
+      "src": 9,
+      "dst": 10,
+      "kind": "fixed",
+      "weight": 26.41,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 57,
+      "src": 10,
+      "dst": 11,
+      "kind": "fixed",
+      "weight": 20.25,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 58,
+      "src": 11,
+      "dst": 7,
+      "kind": "fixed",
+      "weight": 26.88,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 59,
+      "src": 7,
+      "dst": 6,
+      "kind": "fixed",
+      "weight": 27.39,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 60,
+      "src": 5,
+      "dst": 6,
+      "kind": "fixed",
+      "weight": 21.71,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 61,
+      "src": 10,
+      "dst": 15,
+      "kind": "fixed",
+      "weight": 22.71,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 62,
+      "src": 16,
+      "dst": 15,
+      "kind": "fixed",
+      "weight": 18.11,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 63,
+      "src": 16,
+      "dst": 17,
+      "kind": "fixed",
+      "weight": 15.02,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 65,
+      "src": 18,
+      "dst": 16,
+      "kind": "fixed",
+      "weight": 32.05,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 66,
+      "src": 19,
+      "dst": 17,
+      "kind": "fixed",
+      "weight": 19.8,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 69,
+      "src": 2,
+      "dst": 18,
+      "kind": "fixed",
+      "weight": 64.37,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 70,
+      "src": 19,
+      "dst": 18,
+      "kind": "fixed",
+      "weight": 29.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 71,
+      "src": 19,
+      "dst": 20,
+      "kind": "fixed",
+      "weight": 66.59,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 72,
+      "src": 20,
+      "dst": 21,
+      "kind": "fixed",
+      "weight": 39.61,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 73,
+      "src": 12,
+      "dst": 13,
+      "kind": "fixed",
+      "weight": 55.6,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 75,
+      "src": 8,
+      "dst": 13,
+      "kind": "fixed",
+      "weight": 68.27,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 76,
+      "src": 8,
+      "dst": 7,
+      "kind": "fixed",
+      "weight": 28.99,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 77,
+      "src": 8,
+      "dst": 14,
+      "kind": "fixed",
+      "weight": 54.15,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 78,
+      "src": 14,
+      "dst": 23,
+      "kind": "fixed",
+      "weight": 60.39,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 79,
+      "src": 14,
+      "dst": 15,
+      "kind": "fixed",
+      "weight": 43.93,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 80,
+      "src": 13,
+      "dst": 26,
+      "kind": "fixed",
+      "weight": 97.11,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 81,
+      "src": 26,
+      "dst": 25,
+      "kind": "fixed",
+      "weight": 91.67,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 83,
+      "src": 23,
+      "dst": 25,
+      "kind": "fixed",
+      "weight": 84.78,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 84,
+      "src": 23,
+      "dst": 40,
+      "kind": "fixed",
+      "weight": 72.86,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 85,
+      "src": 22,
+      "dst": 40,
+      "kind": "fixed",
+      "weight": 50.07,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 86,
+      "src": 21,
+      "dst": 22,
+      "kind": "fixed",
+      "weight": 43.84,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 87,
+      "src": 21,
+      "dst": 36,
+      "kind": "fixed",
+      "weight": 60.49,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 88,
+      "src": 39,
+      "dst": 36,
+      "kind": "fixed",
+      "weight": 53.67,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 89,
+      "src": 45,
+      "dst": 39,
+      "kind": "fixed",
+      "weight": 25.45,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 90,
+      "src": 38,
+      "dst": 45,
+      "kind": "fixed",
+      "weight": 25.59,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 91,
+      "src": 38,
+      "dst": 46,
+      "kind": "fixed",
+      "weight": 40.53,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 92,
+      "src": 46,
+      "dst": 41,
+      "kind": "fixed",
+      "weight": 26.26,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 93,
+      "src": 41,
+      "dst": 40,
+      "kind": "fixed",
+      "weight": 63.7,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 94,
+      "src": 42,
+      "dst": 41,
+      "kind": "fixed",
+      "weight": 61.3,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 95,
+      "src": 42,
+      "dst": 43,
+      "kind": "fixed",
+      "weight": 50.18,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 96,
+      "src": 43,
+      "dst": 25,
+      "kind": "fixed",
+      "weight": 94.33,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 97,
+      "src": 44,
+      "dst": 25,
+      "kind": "fixed",
+      "weight": 55.24,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 98,
+      "src": 25,
+      "dst": 31,
+      "kind": "fixed",
+      "weight": 46.32,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 99,
+      "src": 30,
+      "dst": 44,
+      "kind": "fixed",
+      "weight": 50.27,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 100,
+      "src": 31,
+      "dst": 30,
+      "kind": "fixed",
+      "weight": 48.08,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 101,
+      "src": 26,
+      "dst": 27,
+      "kind": "fixed",
+      "weight": 52.15,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 102,
+      "src": 27,
+      "dst": 28,
+      "kind": "fixed",
+      "weight": 91.98,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 103,
+      "src": 28,
+      "dst": 29,
+      "kind": "fixed",
+      "weight": 41.27,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 104,
+      "src": 29,
+      "dst": 47,
+      "kind": "fixed",
+      "weight": 22.45,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 105,
+      "src": 29,
+      "dst": 30,
+      "kind": "fixed",
+      "weight": 32.92,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 106,
+      "src": 47,
+      "dst": 48,
+      "kind": "fixed",
+      "weight": 51.59,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 107,
+      "src": 48,
+      "dst": 42,
+      "kind": "fixed",
+      "weight": 45.74,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 108,
+      "src": 32,
+      "dst": 27,
+      "kind": "fixed",
+      "weight": 69.12,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 109,
+      "src": 34,
+      "dst": 32,
+      "kind": "fixed",
+      "weight": 81.6,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 110,
+      "src": 93,
+      "dst": 33,
+      "kind": "fixed",
+      "weight": 76.04,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 111,
+      "src": 35,
+      "dst": 93,
+      "kind": "fixed",
+      "weight": 40.87,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 112,
+      "src": 105,
+      "dst": 33,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 113,
+      "src": 89,
+      "dst": 49,
+      "kind": "fixed",
+      "weight": 42.3,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 114,
+      "src": 49,
+      "dst": 47,
+      "kind": "fixed",
+      "weight": 108.79,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 115,
+      "src": 49,
+      "dst": 50,
+      "kind": "fixed",
+      "weight": 44.13,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 116,
+      "src": 89,
+      "dst": 92,
+      "kind": "fixed",
+      "weight": 88.98,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 117,
+      "src": 92,
+      "dst": 90,
+      "kind": "fixed",
+      "weight": 24.85,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 118,
+      "src": 91,
+      "dst": 90,
+      "kind": "fixed",
+      "weight": 26.4,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 119,
+      "src": 91,
+      "dst": 92,
+      "kind": "fixed",
+      "weight": 31.51,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 120,
+      "src": 92,
+      "dst": 94,
+      "kind": "fixed",
+      "weight": 83.71,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 121,
+      "src": 94,
+      "dst": 93,
+      "kind": "fixed",
+      "weight": 141.63,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 122,
+      "src": 58,
+      "dst": 50,
+      "kind": "fixed",
+      "weight": 51.97,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 123,
+      "src": 55,
+      "dst": 58,
+      "kind": "fixed",
+      "weight": 52.9,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 124,
+      "src": 55,
+      "dst": 56,
+      "kind": "fixed",
+      "weight": 32.75,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 125,
+      "src": 55,
+      "dst": 42,
+      "kind": "fixed",
+      "weight": 79.08,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 126,
+      "src": 50,
+      "dst": 48,
+      "kind": "fixed",
+      "weight": 111.53,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 129,
+      "src": 75,
+      "dst": 58,
+      "kind": "fixed",
+      "weight": 23.31,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 130,
+      "src": 75,
+      "dst": 73,
+      "kind": "fixed",
+      "weight": 26.91,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 131,
+      "src": 73,
+      "dst": 71,
+      "kind": "fixed",
+      "weight": 38.21,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 132,
+      "src": 49,
+      "dst": 76,
+      "kind": "fixed",
+      "weight": 142.61,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 133,
+      "src": 76,
+      "dst": 77,
+      "kind": "fixed",
+      "weight": 64.48,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 134,
+      "src": 77,
+      "dst": 78,
+      "kind": "fixed",
+      "weight": 30.95,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 135,
+      "src": 78,
+      "dst": 80,
+      "kind": "fixed",
+      "weight": 23.71,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 136,
+      "src": 80,
+      "dst": 72,
+      "kind": "fixed",
+      "weight": 60.58,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 137,
+      "src": 79,
+      "dst": 78,
+      "kind": "fixed",
+      "weight": 58.43,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 138,
+      "src": 79,
+      "dst": 72,
+      "kind": "fixed",
+      "weight": 29.08,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 139,
+      "src": 79,
+      "dst": 76,
+      "kind": "fixed",
+      "weight": 49.37,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 140,
+      "src": 73,
+      "dst": 76,
+      "kind": "fixed",
+      "weight": 72.66,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 141,
+      "src": 80,
+      "dst": 119,
+      "kind": "fixed",
+      "weight": 59.9,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 142,
+      "src": 72,
+      "dst": 70,
+      "kind": "fixed",
+      "weight": 53.72,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 143,
+      "src": 119,
+      "dst": 81,
+      "kind": "fixed",
+      "weight": 30.26,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 144,
+      "src": 81,
+      "dst": 70,
+      "kind": "fixed",
+      "weight": 42.34,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 145,
+      "src": 70,
+      "dst": 67,
+      "kind": "fixed",
+      "weight": 29.2,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 146,
+      "src": 69,
+      "dst": 70,
+      "kind": "fixed",
+      "weight": 28.79,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 147,
+      "src": 69,
+      "dst": 68,
+      "kind": "fixed",
+      "weight": 25.47,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 148,
+      "src": 68,
+      "dst": 66,
+      "kind": "fixed",
+      "weight": 26.58,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 149,
+      "src": 66,
+      "dst": 142,
+      "kind": "fixed",
+      "weight": 17.2,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 150,
+      "src": 142,
+      "dst": 69,
+      "kind": "fixed",
+      "weight": 17.26,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 151,
+      "src": 142,
+      "dst": 67,
+      "kind": "fixed",
+      "weight": 16.16,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 152,
+      "src": 65,
+      "dst": 67,
+      "kind": "fixed",
+      "weight": 19.68,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 153,
+      "src": 64,
+      "dst": 66,
+      "kind": "fixed",
+      "weight": 17.63,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 154,
+      "src": 64,
+      "dst": 143,
+      "kind": "fixed",
+      "weight": 14.16,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 155,
+      "src": 143,
+      "dst": 65,
+      "kind": "fixed",
+      "weight": 15.77,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 156,
+      "src": 65,
+      "dst": 63,
+      "kind": "fixed",
+      "weight": 25.69,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 157,
+      "src": 62,
+      "dst": 64,
+      "kind": "fixed",
+      "weight": 24.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 158,
+      "src": 62,
+      "dst": 63,
+      "kind": "fixed",
+      "weight": 49.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 160,
+      "src": 88,
+      "dst": 87,
+      "kind": "fixed",
+      "weight": 24.51,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 161,
+      "src": 86,
+      "dst": 88,
+      "kind": "fixed",
+      "weight": 44.45,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 162,
+      "src": 85,
+      "dst": 86,
+      "kind": "fixed",
+      "weight": 33.13,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 163,
+      "src": 85,
+      "dst": 84,
+      "kind": "fixed",
+      "weight": 42.56,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 164,
+      "src": 84,
+      "dst": 83,
+      "kind": "fixed",
+      "weight": 47.97,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 165,
+      "src": 83,
+      "dst": 82,
+      "kind": "fixed",
+      "weight": 64.11,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 166,
+      "src": 82,
+      "dst": 87,
+      "kind": "fixed",
+      "weight": 136.75,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 167,
+      "src": 61,
+      "dst": 62,
+      "kind": "fixed",
+      "weight": 60.07,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 168,
+      "src": 61,
+      "dst": 128,
+      "kind": "fixed",
+      "weight": 78.78,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 169,
+      "src": 56,
+      "dst": 59,
+      "kind": "fixed",
+      "weight": 24.84,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 170,
+      "src": 59,
+      "dst": 60,
+      "kind": "fixed",
+      "weight": 52.88,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 171,
+      "src": 57,
+      "dst": 60,
+      "kind": "fixed",
+      "weight": 21.54,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 172,
+      "src": 57,
+      "dst": 56,
+      "kind": "fixed",
+      "weight": 54.28,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 173,
+      "src": 57,
+      "dst": 58,
+      "kind": "fixed",
+      "weight": 37.23,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 174,
+      "src": 58,
+      "dst": 144,
+      "kind": "fixed",
+      "weight": 15.83,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 175,
+      "src": 144,
+      "dst": 74,
+      "kind": "fixed",
+      "weight": 13.89,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 176,
+      "src": 71,
+      "dst": 75,
+      "kind": "fixed",
+      "weight": 32.78,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 177,
+      "src": 74,
+      "dst": 75,
+      "kind": "fixed",
+      "weight": 22.23,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 178,
+      "src": 68,
+      "dst": 71,
+      "kind": "fixed",
+      "weight": 58.02,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 179,
+      "src": 74,
+      "dst": 111,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 180,
+      "src": 61,
+      "dst": 60,
+      "kind": "fixed",
+      "weight": 93.87,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 182,
+      "src": 46,
+      "dst": 59,
+      "kind": "fixed",
+      "weight": 60.45,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 183,
+      "src": 114,
+      "dst": 115,
+      "kind": "fixed",
+      "weight": 63.4,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 184,
+      "src": 115,
+      "dst": 68,
+      "kind": "fixed",
+      "weight": 0.0,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 186,
+      "src": 82,
+      "dst": 129,
+      "kind": "crossing",
+      "weight": 15.14,
+      "wait": 0.7,
+      "points": []
+    },
+    {
+      "id": 187,
+      "src": 128,
+      "dst": 39,
+      "kind": "crossing",
+      "weight": 11.92,
+      "wait": 0.7,
+      "points": []
+    },
+    {
+      "id": 188,
+      "src": 129,
+      "dst": 39,
+      "kind": "crossing",
+      "weight": 22.1,
+      "wait": 4.7,
+      "points": []
+    },
+    {
+      "id": 189,
+      "src": 62,
+      "dst": 87,
+      "kind": "crossing",
+      "weight": 27.43,
+      "wait": 34.1,
+      "points": []
+    },
+    {
+      "id": 190,
+      "src": 37,
+      "dst": 22,
+      "kind": "fixed",
+      "weight": 44.43,
+      "wait": 0.0,
+      "points": []
+    },
+    {
+      "id": 191,
+      "src": 37,
+      "dst": 38,
+      "kind": "fixed",
+      "weight": 51.65,
+      "wait": 0.0,
+      "points": []
+    }
+  ]
+}

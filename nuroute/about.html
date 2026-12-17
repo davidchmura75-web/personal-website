@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NURoute &mdash; David Chmura</title>
+    <meta name="description" content="Fastest walking routes around Northeastern's campus.">
+    <!-- Styles and scripts come straight from the personal-website folder, so style changes
+         made there show up here on the next reload. build_site.sh points these links at
+         https://davidchmura.me/ for the deployed copy, which follows the live site. -->
+    <link rel="icon" type="image/png" href="../media/otter_pfp.png">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../layout.css">
+    <script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem("theme") ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
+    <script src="../main.js" defer></script>
+  </head>
+  <body data-page="project" data-back="index.html">
+    <nav class="rail rail-left" aria-label="Primary" data-nav></nav>
+    <nav class="rail rail-right" aria-label="Preferences" data-theme-rail></nav>
+
+    <div class="view">
+      <main class="main">
+        <p class="status-row"><span class="status-badge">In progress</span></p>
+        <h1 class="title_block">NURoute</h1>
+
+        <div class="project">
+          <p class="project-blurb">
+            Fastest walking routes around Northeastern's campus.
+          </p>
+        </div>
+
+        <p class="project-actions is-centered">
+          <a class="button-link" href="index.html">Try the route finder</a>
+        </p>
+
+        <section class="page-section">
+          <h2 class="section-heading">The map</h2>
+          <figure class="section-figure media-figure">
+            <img class="section-image" src="northeastern_map.jpg" alt="Map of the Northeastern campus area">
+            <figcaption class="media-caption">The campus area the route graph is built on</figcaption>
+          </figure>
+        </section>
+
+        <section class="page-section">
+          <h2 class="section-heading">How it works</h2>
+          <div class="section-text">
+            <p>
+              I built a map editor to lay out campus as a weighted graph: intersections and paths
+              become nodes and edges, and buildings are endpoints a route can start or end at but
+              never pass through.
+            </p>
+            <p>
+              Each edge costs its walking time: distance divided by walking speed, plus the
+              expected wait at street crossings. The route finder runs a breadth-first search
+              with relaxation, so it returns the fastest route rather than the one with the
+              fewest stops.
+            </p>
+          </div>
+        </section>
+
+        <section class="page-section">
+          <h2 class="section-heading">Parts</h2>
+          <ul class="credits-list">
+            <li><span class="credit-name">Map editor</span><span class="credit-role">map_maker.py</span></li>
+            <li><span class="credit-name">Route finder</span><span class="credit-role">route_finder.py</span></li>
+            <li><span class="credit-name">Graph model</span><span class="credit-role">weighted_map.py</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <span class="legal">&copy; 2026 David Chmura</span>
+      </footer>
+    </div>
+  </body>
+</html>
