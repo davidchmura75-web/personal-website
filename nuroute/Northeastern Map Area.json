@@ -1254,7 +1254,7 @@
       "src": 71,
       "dst": 112,
       "kind": "fixed",
-      "weight": 28.05,
+      "weight": 35.38,
       "wait": 0.0,
       "points": []
     },
@@ -1263,7 +1263,7 @@
       "src": 72,
       "dst": 112,
       "kind": "fixed",
-      "weight": 29.45,
+      "weight": 37.22,
       "wait": 0.0,
       "points": []
     },
@@ -1281,7 +1281,7 @@
       "src": 113,
       "dst": 112,
       "kind": "fixed",
-      "weight": 10.0,
+      "weight": 56.78,
       "wait": 0.0,
       "points": []
     },
@@ -2541,7 +2541,7 @@
       "src": 114,
       "dst": 115,
       "kind": "fixed",
-      "weight": 63.4,
+      "weight": 69.7,
       "wait": 0.0,
       "points": []
     },
